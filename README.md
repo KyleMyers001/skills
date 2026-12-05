@@ -30,6 +30,7 @@ requirements before using it elsewhere.
 | [planning](planning/SKILL.md) | Create grounded implementation plans. |
 | [report](report/SKILL.md) | Write an Obsidian report for substantial work or on request. |
 | [skill-authoring](skill-authoring/SKILL.md) | Create and refine agent skills. |
+| [ui-iteration-run](ui-iteration-run/SKILL.md) | Opt-in run of chained BB agents, each shipping one bold UI change; bundled Node scripts build the screenshot gallery and blind ranking. |
 
 ## Using a skill
 
