@@ -12,6 +12,11 @@ or change product files while planning. Plan requests end at handoff.
   `PLAN-<YYYYMMDD>-<HHMMSS>-<short-title>-e2e-test-plan.md` (local time).
   Never overwrite an implementation plan or another E2E plan; for a separate
   plan on the same work ID, use the timestamped name.
+- Unless one is assigned, set **Evidence** to
+  `~/Workbench/Reports/<plan-stem>-evidence/` (`<plan-stem>`: plan filename
+  without `.md`); planning does not create it. Each execution writes to a new
+  `<YYYYMMDD-HHMMSS>/` subdirectory there (local time), so reruns never mix
+  with or overwrite earlier evidence.
 - Read before revising the same plan. Increment **Revision** and update
   **Updated** for changes to scope, baseline, steps, assertions, or evidence.
   A plan's status is not approval or a test verdict.
@@ -47,8 +52,9 @@ or change product files while planning. Plan requests end at handoff.
 
 ## Compact Layout
 
-Replace placeholders and omit inapplicable optional fields. Use paths relative
-to the evidence directory for individual artifacts.
+Replace placeholders and omit inapplicable optional fields. Give artifact paths
+relative to the execution's evidence directory (by default, its timestamped
+subdirectory).
 
 ```markdown
 # {Work ID} — E2E Test Plan: {Short title}
