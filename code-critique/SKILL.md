@@ -3,7 +3,7 @@ name: code-critique
 description: >-
   Critically review code, PRs, diffs, plans, or technical documents for correctness,
   maintainability, and scope without editing the target. Use for general reviews
-  and pre-merge checks; use astra-review or fable-review for those reviewers.
+  and pre-merge checks.
 ---
 
 # Review

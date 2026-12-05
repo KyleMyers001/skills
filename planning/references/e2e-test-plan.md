@@ -1,23 +1,25 @@
 # E2E Test Plan
 
-Use for an explicit E2E test-plan request or Gate's QA planning assignment.
-The plan is an executable verification charter, not an implementation proposal
-or test-results report. Inspect the repository; do not run product checks, start
-services, author tests, or change product files while planning. Standalone plan
-requests end at handoff. Gate QA saves and validates the charter first, then
-executes in the same phase under Gate's explicit authority, without a separate
-planner handoff or planning roundtrip.
+Use for an explicit E2E test-plan request. The plan is an executable
+verification charter, not an implementation proposal or test-results report.
+Inspect the repository; do not run product checks, start services, author tests,
+or change product files while planning. Plan requests end at handoff.
 
 ## Artifact & Handoff
 
 - Save one Markdown file directly under `~/Workbench/Plans/` before replying.
-  For Gate, use `<run-id>-e2e-test-plan.md`; otherwise use
-  `<WORK-ID>-e2e-test-plan.md` or
+  Use `<WORK-ID>-e2e-test-plan.md` or
   `PLAN-<YYYYMMDD>-<HHMMSS>-<short-title>-e2e-test-plan.md` (local time).
-  Never overwrite an implementation plan or a different run's plan.
+  Never overwrite an implementation plan or another E2E plan; for a separate
+  plan on the same work ID, use the timestamped name.
+- Unless one is assigned, set **Evidence** to
+  `~/Workbench/Reports/<plan-stem>-evidence/` (`<plan-stem>`: plan filename
+  without `.md`); planning does not create it. Each execution writes to a new
+  `<YYYYMMDD-HHMMSS>/` subdirectory there (local time), so reruns never mix
+  with or overwrite earlier evidence.
 - Read before revising the same plan. Increment **Revision** and update
   **Updated** for changes to scope, baseline, steps, assertions, or evidence.
-  Gate controls execution; a plan's status is not approval or a test verdict.
+  A plan's status is not approval or a test verdict.
 - If `edit`/`write` are excluded, shell writes are allowed **only to the assigned
   plan file** (and creating `~/Workbench/Plans/` if needed), never product files.
   If the artifact cannot be saved, report the blocker; chat is not a substitute.
@@ -25,9 +27,8 @@ planner handoff or planning roundtrip.
   the document, not the product. If unavailable, disclose the validation gap.
 - Return the filename as inline code plus at most three short bullets: coverage,
   blockers/decisions (or none), and validation gaps if any. For an agent handoff,
-  also return the absolute plan path and revision. Gate QA includes these in its
-  execution return; it need not return between planning and execution unless
-  blocked. Do not paste the plan into chat or create HTML/YAML siblings.
+  also return the absolute plan path and revision. Do not paste the plan into
+  chat or create HTML/YAML siblings.
 
 ## Content Rules
 
@@ -51,16 +52,15 @@ planner handoff or planning roundtrip.
 
 ## Compact Layout
 
-Replace placeholders and omit inapplicable optional fields. For Gate, retain
-run ID, baseline, run-log identity reference, and the run's evidence directory.
-Use paths relative to that evidence directory for individual artifacts.
+Replace placeholders and omit inapplicable optional fields. Give artifact paths
+relative to the execution's evidence directory (by default, its timestamped
+subdirectory).
 
 ```markdown
 # {Work ID} — E2E Test Plan: {Short title}
 
 - **Repository:** {absolute checkout path}
-- **Run:** {Gate run ID, if applicable}
-- **Baseline:** {full HEAD; link to run-log product identity, or non-Git baseline}
+- **Baseline:** {full HEAD, or non-Git baseline}
 - **Evidence:** {absolute evidence directory}
 - **Status:** Ready for execution / Blocked — not a test result
 - **Revision:** 1
@@ -77,7 +77,8 @@ Use paths relative to that evidence directory for individual artifacts.
 ### Setup
 
 - {environment, access, fixtures, exact startup command, bounded readiness check}
-- {record pre-run product identity; reference Gate's run-log method}
+- {record pre-run product identity: HEAD, status, a digest of
+  `git diff --binary HEAD`, and hashes of in-scope nonignored untracked files}
 
 ### Standard Checks
 
@@ -97,7 +98,7 @@ Use paths relative to that evidence directory for individual artifacts.
 
 - **Disposable paths:** {explicit untracked non-source paths, or none}
 - **Cleanup:** {exact commands, owned resources, required authorization}
-- **Identity:** {post-teardown check; must match pre-run identity for Gate}
+- **Identity:** {post-teardown check; must match pre-run identity}
 ```
 
 Repeat only the check line or case block as needed, in execution order. Ensure
