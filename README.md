@@ -21,7 +21,7 @@ requirements before using it elsewhere.
 | [handoff](handoff/SKILL.md) | Save a continuation document under `~/Workbench/Handoffs/` and return its full path. |
 | [jira-acli](jira-acli/SKILL.md) | Look up Jira issues using Atlassian's `acli`. |
 | [meme-generator](meme-generator/SKILL.md) | Find and render recognizable meme templates with the bundled Python tool. |
-| [planning](planning/SKILL.md) | Create grounded implementation plans. |
+| [planning](planning/SKILL.md) | Create grounded implementation plans or standalone E2E test plans. |
 | [report](report/SKILL.md) | Write an Obsidian report for substantial work or on request. |
 | [skill-authoring](skill-authoring/SKILL.md) | Create and refine agent skills. |
 

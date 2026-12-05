@@ -10,7 +10,8 @@ or change product files while planning. Plan requests end at handoff.
 - Save one Markdown file directly under `~/Workbench/Plans/` before replying.
   Use `<WORK-ID>-e2e-test-plan.md` or
   `PLAN-<YYYYMMDD>-<HHMMSS>-<short-title>-e2e-test-plan.md` (local time).
-  Never overwrite an implementation plan or a different work item's plan.
+  Never overwrite an implementation plan or another E2E plan; for a separate
+  plan on the same work ID, use the timestamped name.
 - Read before revising the same plan. Increment **Revision** and update
   **Updated** for changes to scope, baseline, steps, assertions, or evidence.
   A plan's status is not approval or a test verdict.
@@ -70,7 +71,8 @@ to the evidence directory for individual artifacts.
 ### Setup
 
 - {environment, access, fixtures, exact startup command, bounded readiness check}
-- {record pre-run product identity (for example, HEAD and `git status`)}
+- {record pre-run product identity: HEAD, status, a digest of
+  `git diff --binary HEAD`, and hashes of in-scope nonignored untracked files}
 
 ### Standard Checks
 
